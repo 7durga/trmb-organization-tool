@@ -23,6 +23,12 @@ $total_matches = $db->query("SELECT COUNT(*) as count FROM matches WHERE employe
 $recent_activities = $db->query("SELECT COUNT(*) as count FROM leads WHERE employee_id = " . $_SESSION['user_id'] . " AND lead_date >= DATE_SUB(CURDATE(), INTERVAL 7 DAY)")->fetch()['count'];
 ?>
 
+<?php
+// Redirect to the new dashboard structure
+header('Location: index.php');
+exit();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -88,8 +94,13 @@ $recent_activities = $db->query("SELECT COUNT(*) as count FROM leads WHERE emplo
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="profiles.php">
-                                <i class="fas fa-user-tie"></i> My Profiles
+                            <a class="nav-link" href="assigned_profiles.php">
+                                <i class="fas fa-user-tie"></i> Admin Assigned
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="my_profiles.php">
+                                <i class="fas fa-user-plus"></i> My Profiles
                             </a>
                         </li>
                         <li class="nav-item">

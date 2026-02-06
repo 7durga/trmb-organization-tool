@@ -59,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 
-// Get profiles assigned to this employee for dropdown
+// Get profiles assigned to this employee for dropdown (only admin-assigned profiles)
 $profiles_query = "SELECT pa.*, p.customer_name, p.surname 
                    FROM profile_assignments pa 
                    JOIN profiles p ON pa.profile_id = p.id 
@@ -157,8 +157,13 @@ $leads = $stmt->fetchAll();
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="profiles.php">
-                                <i class="fas fa-user-tie"></i> My Profiles
+                            <a class="nav-link" href="assigned_profiles.php">
+                                <i class="fas fa-user-tie"></i> Admin Assigned
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="my_profiles.php">
+                                <i class="fas fa-user-plus"></i> My Profiles
                             </a>
                         </li>
                         <li class="nav-item">
@@ -310,7 +315,7 @@ $leads = $stmt->fetchAll();
                                 <?php endforeach; ?>
                             </select>
                             <?php if (count($assigned_profiles) == 0): ?>
-                                <small class="text-muted">No assigned profiles available</small>
+                                <small class="text-warning">Only admin-assigned profiles can have leads</small>
                             <?php endif; ?>
                         </div>
                         
